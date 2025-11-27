@@ -1,0 +1,62 @@
+﻿
+@model ApplicationRole
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Role</h1>
+
+
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Create Role</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">@SharedLocalizer["Home"]</a></li>
+                        <li class="breadcrumb-item active">@SharedLocalizer["Role card"]</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+
+            <form asp-controller="Role" asp-action="Create" method="post" class="form-group">
+                <div asp-validation-summary="All"></div>
+                <label asp-for="Name">Name </label>
+                <input type="text" asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+                <br />
+
+                @*<label asp-for="IsActive">IsActive </label>
+                <input type="text" asp-for="IsActive" class="form-control" />
+                <span asp-validation-for="IsActive" class="text-danger"></span>*@
+                <br />
+
+                <input type="submit" value="Save Department" class="btn btn-success" />
+                <input type="reset" value="cancel" class="btn btn-danger" />
+                <a asp-controller="Role" asp-action="Index" class="btn btn-primary">Home Role</a>
+            </form>
+
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+@section jqueryvaled
+{
+
+    <script src="~/plugins/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

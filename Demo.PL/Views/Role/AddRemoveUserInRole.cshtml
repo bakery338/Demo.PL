@@ -1,0 +1,64 @@
+﻿
+@model List<UserInRoleDTO>
+@{
+    ViewData["Title"] = "AddRemoveUserInRole";
+}
+
+<h1>AddRemoveUserInRole</h1>
+
+
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                   
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">AddRemoveUserInRole</a></li>
+                        <li class="breadcrumb-item active">AddRemoveUserInRole card"</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+
+            <form method="post" class="form-group">
+
+                <div class="card-header">
+                    <h2>Add or Remove User InRoles</h2>
+                </div>
+
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <input asp-for="@Model[i].IsSelected" type="checkbox" class="filled-in" />
+                    <label asp-for="@Model[i].IsSelected">@Model[i].Name</label>
+                    <br />
+                    <input type="hidden" asp-for="@Model[i].UserId" />
+                    <input type="hidden" asp-for="@Model[i].Name" />
+                }
+                <div class="card-footer"> <input type="submit"value="Save Role" class="btn btn-primary" /> </div>
+            </form>
+          <a asp-controller="Role" asp-action="Index" > Cancel</a>
+
+
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+@section jqueryvaled
+{
+
+    <script src="~/plugins/jquery-validation/jquery.validate.min.js"></script>
+    <script src="~/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

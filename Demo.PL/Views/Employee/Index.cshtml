@@ -1,0 +1,98 @@
+﻿
+@model IEnumerable<EmployeeDTO>
+
+@inject IDepartmentServices departmentServices
+
+@inject SignInManager<Demo.DAL.Extend. ApplicationUser> signInManager
+
+@{
+
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1 class="m-0">Employee</h1>
+                </div><!-- /.col -->
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Employee card</li>
+                    </ol>
+                </div><!-- /.col -->
+            </div><!-- /.row -->
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+    <!-- Main content -->
+    <div class="content">
+        <div class="container-fluid">
+
+            <form>
+                <input type="submit" value="Search" class="btn btn-success" />
+                <input type="text" placeholder="Search by Nmae" name="searchvalue" class="form-control" />
+            </form><br />
+            @if (signInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+            {
+                <a asp-controller="Employee" asp-action="Create" class="btn btn-primary"> Create Employee</a><br />
+
+            }
+
+            <div>
+
+            </div>
+            <table class="table table-striped table-borderedt  table-hover text-center">
+                <thead class="thead-dark">
+                <th>Name</th>
+                <th>Email</th>
+                <th>salary</th>
+                <th>Department Name</th>
+                <th>Department Code</th>
+                <th>Image</th>
+                <th>CV</th>
+                <th>Action</th>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Email</td>
+                            <td>@item.Salary</td>
+                            <td>@item.DepartmentName</td>
+                            <td>@item.DepartmentCode</td>
+                            <td><img src="/file/img/@item.ImageName" width="100" height="100" class="img-thumbnail" /></td>
+                            <td><a href="~/file/Doc/@item.CVName" download="download"> download cv</a></td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                                        Dropdown button
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item" asp-route-id="@item.Id" asp-controller="Employee" asp-action="Details">Details</a>
+                                        <a class="dropdown-item" asp-route-id="@item.Id" asp-controller="Employee" asp-action="Update">Update</a>
+                                        <a class="dropdown-item" asp-route-id="@item.Id" asp-controller="Employee" asp-action="Delete">Delete</a>
+                                    </div>
+                                </div>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+
+        </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
