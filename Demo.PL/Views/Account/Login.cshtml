@@ -34,7 +34,7 @@
 
                 <form asp-controller="Account" asp-action="Login" method="post">
                     <div class="input-group mb-3">
-                        <input type="email" class="form-control" asp-for="Email" placeholder="Email">
+                        <input type="email" class="form-control" asp-for="UserName" placeholder="UserName">
                         <div class="input-group-append">
                             <div class="input-group-text">
                                 <span class="fas fa-envelope"></span>
@@ -52,10 +52,10 @@
                     <div class="row">
                         <div class="col-8">
 
-                            <div class="icheck-primary">
+                            @*<div class="icheck-primary">
                                 <input type="checkbox" asp-for="RememberMe">
                                 <label asp-for="RememberMe">Remember Me</label>
-                            </div>
+                            </div>*@
 
                         </div>
                         <!-- /.col -->

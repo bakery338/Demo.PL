@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 
 namespace Demo.API
 {
@@ -23,7 +24,37 @@ namespace Demo.API
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+            //builder.Services.AddSwaggerGen();
+            builder.Services.AddSwaggerGen(setup =>
+            {
+            setup.SwaggerDoc(
+                "v1", new OpenApiInfo { Title = "Demo API", Version = "v1" });
+
+            var jwtSecurityScheme = new OpenApiSecurityScheme
+                    {
+                    Scheme="bearer",
+                    BearerFormat= "JWT",
+                    Name="JWT Authentication",
+                    In= ParameterLocation.Header,
+                    Type= SecuritySchemeType.Http,
+                    Description="Put **_ONLY_** your JWT Bearer token on textbox below!",
+                    Reference=new OpenApiReference
+                        {
+                        Id= JwtBearerDefaults.AuthenticationScheme,
+                        Type= ReferenceType.SecurityScheme
+                        }
+                    };
+                setup.AddSecurityDefinition(jwtSecurityScheme.Reference.Id, jwtSecurityScheme);
+                setup.AddSecurityRequirement(new OpenApiSecurityRequirement
+                    {
+                    { jwtSecurityScheme,Array.Empty<string>() }
+                    });
+            });
+
+
+
+
+
             #endregion
 
 
@@ -35,6 +66,7 @@ namespace Demo.API
             builder.Services.AddScoped<ICityServices, CityServices>();
             builder.Services.AddScoped<IDistractServices, DistractServices>();
             builder.Services.AddScoped<IproduectServices, produectServices>();
+            builder.Services.AddScoped<IAuthServices, AuthServices>();
 
             builder.Services.AddScoped(typeof(IGenaricRepositery<>), typeof(GenaricRepositery<>));
 

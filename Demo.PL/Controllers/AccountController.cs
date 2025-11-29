@@ -29,11 +29,11 @@ namespace Demo.PL.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(LoginDTO model)
         {
-            var user= await usermanger.FindByEmailAsync(model.Email);
+            var user= await usermanger.FindByEmailAsync(model.UserName);
 
             if (user != null)
             {
-                    var result = await signInManager.PasswordSignInAsync(user, model.Password, model.RememberMe, false);
+                    var result = await signInManager.PasswordSignInAsync(user, model.Password, false, false);
                     if (result.Succeeded)
                     {
                         return RedirectToAction("Index", "Home");
