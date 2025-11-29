@@ -43,6 +43,7 @@ namespace Demo.DAL.Database
         public DbSet<Countery> Counteries { get; set; }
         public DbSet<City> Cities { get; set; }
         public DbSet<Distract> Distracts { get; set; }
+        public DbSet<Produect> Products { get; set; }
 
 
     }

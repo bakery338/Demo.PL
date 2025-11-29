@@ -14,15 +14,16 @@ namespace Demo.BL.Mapper
         public DomainProfile()
         {
              CreateMap<DepartmentDTO,Department>().ReverseMap();
-             // CreateMap<EmployeeDTO, Employee>().ReverseMap();
+            // CreateMap<EmployeeDTO, Employee>().ReverseMap();
 
-             CreateMap<EmployeeDTO, Employee>().ReverseMap()
+            CreateMap<EmployeeDTO, Employee>().ReverseMap()
             .ForPath(des => des.DepartmentName, opt => opt.MapFrom(src => src.Department.Name))
             .ForPath(des => des.DepartmentCode, opt => opt.MapFrom(src => src.Department.Code));
 
             CreateMap<CounteryDTO, Countery>().ReverseMap();
             CreateMap<CityDTO, City>().ReverseMap();
             CreateMap<DistractDTO, Distract>().ReverseMap();
+            CreateMap<produectDTO, Produect>().ReverseMap();
 
 
         }

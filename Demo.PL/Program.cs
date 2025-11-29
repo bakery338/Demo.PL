@@ -49,6 +49,7 @@ namespace Demo.PL
             builder.Services.AddScoped<ICounteryServices, CounteryServices>();
             builder.Services.AddScoped<ICityServices, CityServices>();
             builder.Services.AddScoped<IDistractServices, DistractServices>();
+            builder.Services.AddScoped<IproduectServices, produectServices>();
 
             builder.Services.AddScoped(typeof(IGenaricRepositery<>), typeof(GenaricRepositery<>));
 

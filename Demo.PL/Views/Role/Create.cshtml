@@ -1,5 +1,5 @@
 ﻿
-@model ApplicationRole
+@model Demo.DAL.Extend.ApplicationRole 
 @{
     ViewData["Title"] = "Create";
 }
@@ -33,7 +33,8 @@
 
             <form asp-controller="Role" asp-action="Create" method="post" class="form-group">
                 <div asp-validation-summary="All"></div>
-                <label asp-for="Name">Name </label>
+
+                <label> Name </label>
                 <input type="text" asp-for="Name" class="form-control" />
                 <span asp-validation-for="Name" class="text-danger"></span>
                 <br />
